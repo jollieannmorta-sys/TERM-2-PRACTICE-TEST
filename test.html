@@ -87,7 +87,7 @@ const L="ABCD",$=id=>document.getElementById(id);
 let TEST,Q,P,MC,OP,MCPTS,ALL,ans={},text={},key;
 
 if(!IDS.includes(sid)){location.replace("./")}
-else{const s=document.createElement("script");s.src="data/"+sid+".js";s.onload=init;
+else{const s=document.createElement("script");s.src=sid+".js";s.onload=init;
  s.onerror=()=>{$("test").innerHTML='<p class="sub">This test could not be loaded. <a href="./">Back to subjects</a></p>'};
  document.head.appendChild(s)}
 
