@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practice Test</title>
+<style>
+:root{--bg:#f2f5f8;--card:#fff;--ink:#1a2733;--mute:#5b6b7a;--line:#d5dde5;--acc:#0b6b6f;--accbg:#e1f1f1;--ok:#17703a;--okbg:#e2f4e8;--bad:#a42626;--badbg:#fbe6e6;--pass:#fff7df}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1820;--card:#18242f;--ink:#e8eef3;--mute:#9fb0be;--line:#2c3c4a;--acc:#6cc6c9;--accbg:#173a3d;--ok:#6fd08f;--okbg:#14301f;--bad:#ff9b9b;--badbg:#3a1b1b;--pass:#2a2716}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:760px;margin:0 auto;padding:16px}
+h1{font:700 1.7rem/1.2 Georgia,serif;margin:.2em 0}
+.sub{color:var(--mute);margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:0 0 14px}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.who label{display:block;font-size:.85rem;color:var(--mute)}
+input[type=text],textarea,input[type=number]{width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px}
+textarea{min-height:130px;resize:vertical}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 6px}
+.track{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.fill{height:100%;width:0;background:var(--acc);transition:width .25s}
+.cnt{font-size:.85rem;color:var(--mute);margin-top:4px}
+.dir{font-weight:600;color:var(--acc);margin:22px 0 8px}
+.pass{background:var(--pass);border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:6px;padding:12px 14px;margin:0 0 10px;font-family:Georgia,serif}
+.pass h3{margin:0 0 6px;font-size:1.05rem}.pass p{margin:0}
+.q{scroll-margin-top:60px}
+.qh{display:flex;gap:10px;align-items:baseline}
+.num{font-weight:700;color:var(--acc);min-width:2ch}
+.pts{margin-left:auto;font-size:.8rem;color:var(--mute);white-space:nowrap}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:9px 11px;margin:7px 0;cursor:pointer}
+.opt:hover{border-color:var(--acc)}
+.opt input{margin-top:5px}
+.opt.sel{background:var(--accbg);border-color:var(--acc)}
+.opt.right{background:var(--okbg);border-color:var(--ok)}
+.opt.wrong{background:var(--badbg);border-color:var(--bad)}
+.opt.locked{cursor:default}
+ul.parts{margin:6px 0 10px;padding-left:20px}
+.fb{margin-top:8px;font-weight:600}.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.rub{border-collapse:collapse;width:100%;font-size:.88rem;margin:8px 0}
+.rub td{border:1px solid var(--line);padding:5px 8px;vertical-align:top}.rub td:first-child{white-space:nowrap;font-weight:600}
+.hint{background:var(--accbg);border-radius:6px;padding:8px 10px;margin:8px 0;font-size:.9rem}
+.sc{display:flex;gap:8px;align-items:center;margin-top:8px}.sc input{width:80px}
+button{font:inherit;font-weight:600;border:0;border-radius:8px;padding:11px 20px;background:var(--acc);color:#fff;cursor:pointer}
+@media(prefers-color-scheme:dark){button{color:#0b1a20}}
+button.alt{background:transparent;color:var(--acc);border:1px solid var(--acc)}
+.big{font:700 2.4rem/1 Georgia,serif;color:var(--acc)}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+#res{display:none}
+@media(max-width:520px){.who{grid-template-columns:1fr}h1{font-size:1.4rem}}
+@media print{.bar,.acts,.noprint{display:none!important}body{background:#fff;color:#000}.card{break-inside:avoid}}
+
+.back{display:inline-block;color:var(--acc);text-decoration:none;font-weight:600;margin:4px 0}
+.back:hover{text-decoration:underline}
+.pass img,.qimg{display:block;max-width:100%;height:auto;border-radius:6px;margin:8px 0}
+.qimg{max-height:340px}
+table.dt{border-collapse:collapse;margin:8px 0;font-family:system-ui,sans-serif;font-size:.9rem}
+table.dt td,table.dt th{border:1px solid var(--line);padding:4px 10px;text-align:left}
+a.btn{display:inline-block;text-decoration:none;font-weight:600;border:1px solid var(--acc);color:var(--acc);border-radius:8px;padding:10px 20px}
+</style>
+</head>
+<body>
+<main>
+<a class="back noprint" href="./">← All subjects</a>
+<h1 id="ttl">Practice Test</h1>
+<p class="sub" id="sub"></p>
+
+<div class="card who">
+ <div><label for="nm">Name</label><input type="text" id="nm" autocomplete="name"></div>
+ <div><label for="dt">Date</label><input type="text" id="dt"></div>
+ <div><label for="tc">Teacher</label><input type="text" id="tc"></div>
+ <div><label for="gs">Grade / Section</label><input type="text" id="gs"></div>
+</div>
+
+<div class="bar noprint"><div class="track"><div class="fill" id="fill"></div></div><div class="cnt" id="cnt"></div></div>
+<div id="test"><p class="sub">Loading test…</p></div>
+
+<div class="acts noprint"><button id="submit" disabled>Submit test</button><button class="alt" id="reset">Start over</button></div>
+<section id="res" class="card" aria-live="polite"></section>
+</main>
+
+<script>
+const IDS=["english","science","math","filipino","mapeh","tle","gmrc"];
+const sid=new URLSearchParams(location.search).get("s");
+const L="ABCD",$=id=>document.getElementById(id);
+let TEST,Q,P,MC,OP,MCPTS,ALL,ans={},text={},key;
+
+if(!IDS.includes(sid)){location.replace("./")}
+else{const s=document.createElement("script");s.src="data/"+sid+".js";s.onload=init;
+ s.onerror=()=>{$("test").innerHTML='<p class="sub">This test could not be loaded. <a href="./">Back to subjects</a></p>'};
+ document.head.appendChild(s)}
+
+function init(){
+ TEST=window.TEST;Q=TEST.Q;P=TEST.P||{};
+ MC=Q.filter(q=>!q.open);OP=Q.filter(q=>q.open);
+ MCPTS=MC.reduce((s,q)=>s+q.pt,0);ALL=Q.reduce((s,q)=>s+q.pt,0);
+ key="practice-"+sid;document.title=TEST.title+" Practice Test, "+TEST.sy;
+ $("ttl").textContent=TEST.title+" Practice Test";$("sub").textContent=TEST.sy+". Read each direction carefully, then choose the best answer.";
+ try{const s=JSON.parse(localStorage.getItem(key)||"{}");ans=s.ans||{};text=s.text||{};["nm","dt","tc","gs"].forEach(i=>{if(s[i])$(i).value=s[i]})}catch(e){}
+ ["nm","dt","tc","gs"].forEach(i=>$(i).oninput=save);
+ $("submit").disabled=false;build();
+}
+function save(){try{const o={ans,text};["nm","dt","tc","gs"].forEach(i=>o[i]=$(i).value);localStorage.setItem(key,JSON.stringify(o))}catch(e){}}
+
+function build(){
+ $("test").innerHTML=Q.map(q=>{
+  let s="";
+  if(q.h)s+=`<div class="dir">${q.h}</div>`;
+  if(q.p){const p=P[q.p];s+=`<div class="pass"><h3>${p.t}</h3>${p.img?`<img src="${p.img}" alt="${p.t}">`:""}<p>${p.x}</p></div>`}
+  s+=`<div class="card q" id="q${q.n}"><div class="qh"><span class="num">${q.n}.</span><span>${q.q}</span><span class="pts">${q.pt} ${q.pt>1?"pts":"pt"}</span></div>`;
+  if(q.img)s+=`<img class="qimg" src="${q.img}" alt="Figure for number ${q.n}">`;
+  if(q.open){
+   s+=(q.parts?`<ul class="parts">${q.parts.map(p=>`<li>${p}</li>`).join("")}</ul>`:"")+`<textarea id="t${q.n}" aria-label="Answer to number ${q.n}" placeholder="Write your answer here"></textarea><div id="x${q.n}"></div>`;
+  }else{
+   s+=q.o.map((o,i)=>`<label class="opt" id="o${q.n}_${i}"><input type="radio" name="q${q.n}" value="${i}"><span><b>${L[i]}.</b> ${o}</span></label>`).join("")+`<div id="x${q.n}"></div>`;
+  }
+  return s+"</div>";
+ }).join("");
+ Q.forEach(q=>{
+  if(q.open){const t=$("t"+q.n);t.value=text[q.n]||"";t.oninput=()=>{text[q.n]=t.value;save();prog()}}
+  else{
+   document.querySelectorAll(`input[name=q${q.n}]`).forEach(r=>{
+    r.checked=ans[q.n]==r.value;mark(q);
+    r.onchange=()=>{ans[q.n]=+r.value;mark(q);save();prog()};
+   });
+  }
+ });
+ prog();
+}
+function mark(q){q.o.forEach((_,i)=>$("o"+q.n+"_"+i).classList.toggle("sel",ans[q.n]===i))}
+function prog(){
+ const d=MC.filter(q=>ans[q.n]!==undefined).length+OP.filter(q=>(text[q.n]||"").trim()).length;
+ $("fill").style.width=d/Q.length*100+"%";
+ $("cnt").textContent=`${d} of ${Q.length} answered`;
+}
+function totals(){
+ const mc=MC.reduce((s,q)=>s+(ans[q.n]===q.a?q.pt:0),0);let op=0;
+ OP.forEach(q=>{const v=+($("s"+q.n)||{}).value;if(v>0)op+=Math.min(v,q.pt)});
+ return[mc,op];
+}
+function showTotals(){
+ const[mc,op]=totals();
+ $("tot").innerHTML=`${mc+op} <small>/ ${ALL}</small>`;const o=$("opn");if(o)o.textContent=op;
+}
+function finish(){
+ const un=Q.filter(q=>q.open?!(text[q.n]||"").trim():ans[q.n]===undefined).length;
+ if(un&&!confirm(`${un} question${un>1?"s are":" is"} still blank. Submit anyway?`))return;
+ MC.forEach(q=>{
+  q.o.forEach((_,i)=>{const e=$("o"+q.n+"_"+i);e.classList.add("locked");e.querySelector("input").disabled=true;
+   e.classList.remove("sel");
+   if(i===q.a)e.classList.add("right");else if(ans[q.n]===i)e.classList.add("wrong")});
+  const ok=ans[q.n]===q.a;
+  $("x"+q.n).innerHTML=`<div class="fb ${ok?"ok":"no"}">${ok?"Correct":ans[q.n]===undefined?"Not answered":"Not quite"}. Answer: ${L[q.a]}.</div>`;
+ });
+ OP.forEach(q=>{
+  $("t"+q.n).readOnly=true;
+  $("x"+q.n).innerHTML=(q.key?`<div class="hint">${q.key}</div>`:"")+
+   `<table class="rub">${q.rub.map(r=>`<tr><td>${r[0]} pts</td><td>${r[1]}</td></tr>`).join("")}</table>`+
+   `<div class="sc"><label for="s${q.n}">Teacher score (0–${q.pt})</label><input type="number" id="s${q.n}" min="0" max="${q.pt}" value="0"></div>`;
+  $("s"+q.n).oninput=showTotals;
+ });
+ const[mc]=totals(),opmax=OP.reduce((s,q)=>s+q.pt,0);
+ $("res").style.display="block";
+ $("res").innerHTML=`<p class="sub">${$("nm").value||"Pupil"} · ${$("gs").value||"Grade / Section"} · ${$("dt").value||""}</p>
+ <div class="big" id="tot"></div><p>Multiple-choice: <b>${mc} / ${MCPTS}</b> (${MC.filter(q=>ans[q.n]===q.a).length} of ${MC.length} correct)${OP.length?`<br>Written answers: <b id="opn">0</b> / ${opmax}. Your teacher scores these using the rubric shown under each written item. Enter the scores to update the total.`:""}</p>
+ <div class="acts"><button onclick="window.print()">Print results</button><button class="alt" onclick="document.getElementById('q1').scrollIntoView()">Review answers</button><a class="alt btn" href="./">Other subjects</a></div>`;
+ showTotals();$("submit").disabled=true;
+ $("res").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
+}
+$("submit").onclick=finish;
+$("reset").onclick=()=>{if(!confirm("Clear all answers and start over?"))return;ans={};text={};try{localStorage.removeItem(key)}catch(e){}
+ ["nm","dt","tc","gs"].forEach(i=>$(i).value="");$("res").style.display="none";$("submit").disabled=false;build();scrollTo(0,0)};
+</script>
+</body>
+</html>
